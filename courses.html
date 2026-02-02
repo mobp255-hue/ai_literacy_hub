@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | AI Literacy Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === IMPORT ALL BASE STYLES FROM INDEX.HTML === */
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #7c3aed;
+            --secondary-dark: #6d28d9;
+            --accent-color: #10b981;
+            --accent-dark: #0da271;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --dark-color: #1e293b;
+            --dark-light: #334155;
+            --light-color: #f8fafc;
+            --light-gray: #e2e8f0;
+            --medium-gray: #94a3b8;
+            --text-color: #334155;
+            --text-light: #64748b;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === HEADER === */
+        header {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent-color);
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-color);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            padding: 120px 5% 60px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* === FILTERS === */
+        .filters-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .filters-header h3 {
+            margin: 0;
+        }
+
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius-full);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium-gray);
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .filter-tag {
+            background: var(--light-gray);
+            color: var(--text-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .filter-tag:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        .filter-tag.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* === COURSE STATS === */
+        .course-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .stat-card p {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* === COURSE GRID === */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .course-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .course-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .free-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-header {
+            margin-bottom: 1rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .course-instructor img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+
+        .course-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--warning-color);
+        }
+
+        .course-platform {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* === PROGRESS BAR === */
+        .progress-container {
+            margin: 1rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* === COURSE ACTIONS === */
+        .course-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .course-btn {
+            flex: 1;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .course-btn.primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .course-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .course-btn.secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .course-btn.secondary:hover {
+            background: var(--light-gray);
+        }
+
+        /* === MODAL === */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body {
+            margin-bottom: 2rem;
+        }
+
+        .modal-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .modal-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .modal-features li:last-child {
+            border-bottom: none;
+        }
+
+        .modal-features i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* === PAGINATION === */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 4rem;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--light-gray);
+            background: white;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .course-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .filters-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .search-box {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 100px 5% 40px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .course-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AI Literacy Hub</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="courses.html" class="active">Courses</a></li>
+                    <li><a href="translator.html">Translator</a></li>
+                    <li><a href="group-chat.html">Group Chat</a></li>
+                    <li><a href="ai-assistants.html">AI Assistants</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Explore Free Courses</h1>
+                <p>Discover high-quality free courses from top platforms. All courses below are completely free to enroll and learn.</p>
+            </div>
+
+            <!-- Course Stats -->
+            <div class="course-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>50+</h3>
+                    <p>Free Courses</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>10,000+</h3>
+                    <p>Active Learners</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>100%</h3>
+                    <p>Free Access</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>24/7</h3>
+                    <p>AI Support</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-container">
+                <div class="filters-header">
+                    <h3>Filter Courses</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="courseSearch" placeholder="Search courses...">
+                    </div>
+                </div>
+                <div class="filter-tags" id="filterTags">
+                    <div class="filter-tag active" data-filter="all">All Courses</div>
+                    <div class="filter-tag" data-filter="beginner">Beginner</div>
+                    <div class="filter-tag" data-filter="intermediate">Intermediate</div>
+                    <div class="filter-tag" data-filter="advanced">Advanced</div>
+                    <div class="filter-tag" data-filter="ai">AI & Tech</div>
+                    <div class="filter-tag" data-filter="programming">Programming</div>
+                    <div class="filter-tag" data-filter="data">Data Science</div>
+                    <div class="filter-tag" data-filter="design">Design</div>
+                </div>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="course-grid" id="courseGrid">
+                <!-- Courses will be populated by JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Course Details Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <div class="course-platform" id="modalPlatform"></div>
+                <div class="course-instructor" id="modalInstructor"></div>
+            </div>
+            <div class="modal-body">
+                <p id="modalDescription"></p>
+                <ul class="modal-features" id="modalFeatures"></ul>
+                <div class="progress-container" id="modalProgress" style="display: none;">
+                    <div class="progress-label">
+                        <span>Your Progress</span>
+                        <span id="modalProgressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" id="modalProgressBar"></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <a href="#" target="_blank" class="course-btn primary" id="modalEnrollLink">
+                        <i class="fas fa-external-link-alt"></i> Visit Course
+                    </a>
+                    <button class="course-btn secondary" id="modalCloseBtn">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>AI Literacy Hub</h3>
+                <p>We're revolutionizing digital education through adaptive AI technology and inclusive design principles.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="translator.html">Translator</a></li>
+                    <li><a href="group-chat.html">Group Chat</a></li>
+                    <li><a href="ai-assistants.html">AI Assistants</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Course Platforms</h3>
+                <ul>
+                    <li><a href="https://www.coursera.org" target="_blank">Coursera</a></li>
+                    <li><a href="https://www.edx.org" target="_blank">edX</a></li>
+                    <li><a href="https://www.khanacademy.org" target="_blank">Khan Academy</a></li>
+                    <li><a href="https://www.freecodecamp.org" target="_blank">freeCodeCamp</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Accessibility Statement</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 AI-Powered Digital Literacy Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Course data with FREE course links
+        const courses = [
+            {
+                id: 1,
+                title: "Digital Literacy Fundamentals",
+                description: "Master essential digital skills from basic computer operations to online safety and communication tools.",
+                category: "beginner",
+                instructor: "University of Illinois via Coursera",
+                platform: "Coursera",
+                rating: 4.8,
+                students: 2450,
+                duration: "2 weeks",
+                progress: 30,
+                link: "https://www.coursera.org/learn/digital-literacy",
+                image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                features: [
+                    "Free certificate available",
+                    "Self-paced learning",
+                    "Interactive quizzes",
+                    "Community support"
+                ]
+            },
+            {
+                id: 2,
+                title: "Data Analysis & Visualization",
+                description: "Learn to collect, analyze, and present data effectively using modern tools and techniques.",
+                category: "intermediate",
+                instructor: "Harvard University via edX",
+                platform: "edX",
+                rating: 4.9,
+                students: 1890,
+                duration: "4 weeks",
+                progress: 65,
+                link: "https://www.edx.org/learn/data-analysis",
+                image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                features: [
+                    "Free audit option",
+                    "Professional certificate",
+                    "Real-world projects",
+                    "Instructor-led"
+                ]
+            },
+            {
+                id: 3,
+                title: "AI & Machine Learning Basics",
+                description: "Introduction to artificial intelligence concepts, algorithms, and practical applications.",
+                category: "advanced",
+                instructor: "Stanford University via Coursera",
+                platform: "Coursera",
+                rating: 4.7,
+                students: 3120,
+                duration: "6 weeks",
+                progress: 10,
+                link: "https://www.coursera.org/learn/machine-learning",
+                image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=1465&q=80",
+                features: [
+                    "Taught by Andrew Ng",
+                    "Free course materials",
+                    "Programming assignments",
+                    "Global community"
+                ]
+            },
+            {
+                id: 4,
+                title: "Web Development Bootcamp",
+                description: "Full-stack web development with HTML, CSS, JavaScript, and modern frameworks.",
+                category: "programming",
+                instructor: "freeCodeCamp",
+                platform: "freeCodeCamp",
+                rating: 4.9,
+                students: 4280,
+                duration: "8 weeks",
+                progress: 0,
+                link: "https://www.freecodecamp.org/learn",
+                image: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1474&q=80",
+                features: [
+                    "Completely free",
+                    "3000+ hour curriculum",
+                    "Build real projects",
+                    "Free certifications"
+                ]
+            },
+            {
+                id: 5,
+                title: "Python Programming",
+                description: "Learn Python from scratch for data science, automation, and web development.",
+                category: "programming",
+                instructor: "University of Michigan via Coursera",
+                platform: "Coursera",
+                rating: 4.8,
+                students: 5670,
+                duration: "5 weeks",
+                progress: 0,
+                link: "https://www.coursera.org/specializations/python",
+                image: "https://images.unsplash.com/photo-1526379879527-8559ecfcaec7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                features: [
+                    "Free to audit",
+                    "5-course specialization",
+                    "Hands-on exercises",
+                    "Peer feedback"
+                ]
+            },
+            {
+                id: 6,
+                title: "UI/UX Design Principles",
+                description: "Master user interface and experience design for modern applications.",
+                category: "design",
+                instructor: "Google via Coursera",
+                platform: "Coursera",
+                rating: 4.7,
+                students: 1890,
+                duration: "3 weeks",
+                progress: 0,
+                link: "https://www.coursera.org/professional-certificates/google-ux-design",
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1464&q=80",
+                features: [
+                    "Free 7-day trial",
+                    "Google certificate",
+                    "Portfolio projects",
+                    "Career support"
+                ]
+            },
+            {
+                id: 7,
+                title: "Cybersecurity Essentials",
+                description: "Protect systems and data from cyber threats with fundamental security practices.",
+                category: "intermediate",
+                instructor: "IBM via Coursera",
+                platform: "Coursera",
+                rating: 4.9,
+                students: 2340,
+                duration: "4 weeks",
+                progress: 0,
+                link: "https://www.coursera.org/learn/cybersecurity-essentials",
+                image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                features: [
+                    "Free enrollment",
+                    "Industry-recognized",
+                    "Hands-on labs",
+                    "IBM experts"
+                ]
+            },
+            {
+                id: 8,
+                title: "Cloud Computing Basics",
+                description: "Introduction to cloud platforms, services, and deployment strategies.",
+                category: "ai",
+                instructor: "Linux Foundation via edX",
+                platform: "edX",
+                rating: 4.6,
+                students: 1780,
+                duration: "3 weeks",
+                progress: 0,
+                link: "https://www.edx.org/learn/cloud-computing",
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1472&q=80",
+                features: [
+                    "Free course access",
+                    "Linux Foundation training",
+                    "Practical skills",
+                    "Self-paced learning"
+                ]
+            }
+        ];
+
+        // More free courses
+        const moreCourses = [
+            {
+                id: 9,
+                title: "Introduction to Computer Science",
+                description: "Harvard's famous CS50 course covering computer science fundamentals.",
+                category: "beginner",
+                instructor: "Harvard University via edX",
+                platform: "edX",
+                rating: 4.9,
+                students: 1000000,
+                duration: "12 weeks",
+                progress: 0,
+                link: "https://www.edx.org/course/cs50s-introduction-to-computer-science",
+                image: "https://images.unsplash.com/photo-1517697471339-4aa32003c11a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1476&q=80",
+                features: [
+                    "Free certificate option",
+                    "World-class instruction",
+                    "Active community",
+                    "Problem sets"
+                ]
+            },
+            {
+                id: 10,
+                title: "Mathematics for Machine Learning",
+                description: "Essential mathematics needed for machine learning and data science.",
+                category: "advanced",
+                instructor: "Imperial College London via Coursera",
+                platform: "Coursera",
+                rating: 4.7,
+                students: 89000,
+                duration: "5 weeks",
+                progress: 0,
+                link: "https://www.coursera.org/specializations/mathematics-machine-learning",
+                image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                features: [
+                    "Free to audit",
+                    "Specialization certificate",
+                    "Mathematical foundation",
+                    "Interactive content"
+                ]
+            },
+            {
+                id: 11,
+                title: "Responsive Web Design",
+                description: "Learn to build websites that work on all devices and screen sizes.",
+                category: "programming",
+                instructor: "freeCodeCamp",
+                platform: "freeCodeCamp",
+                rating: 4.8,
+                students: 750000,
+                duration: "4 weeks",
+                progress: 0,
+                link: "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+                image: "https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                features: [
+                    "100% free",
+                    "Build 5 projects",
+                    "Free certification",
+                    "Community support"
+                ]
+            },
+            {
+                id: 12,
+                title: "Introduction to Artificial Intelligence",
+                description: "Comprehensive introduction to AI concepts and applications.",
+                category: "ai",
+                instructor: "Stanford University via edX",
+                platform: "edX",
+                rating: 4.8,
+                students: 150000,
+                duration: "10 weeks",
+                progress: 0,
+                link: "https://www.edx.org/learn/artificial-intelligence",
+                image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+                features: [
+                    "Free audit track",
+                    "Stanford quality",
+                    "Interactive exercises",
+                    "Expert instructors"
+                ]
+            }
+        ];
+
+        // Combine all courses
+        const allCourses = [...courses, ...moreCourses];
+
+        // DOM Elements
+        const courseGrid = document.getElementById('courseGrid');
+        const filterTags = document.getElementById('filterTags');
+        const courseSearch = document.getElementById('courseSearch');
+        const pagination = document.getElementById('pagination');
+        const courseModal = document.getElementById('courseModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+        // Pagination
+        const coursesPerPage = 8;
+        let currentPage = 1;
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // Initialize
+        function initCourses() {
+            renderCourses();
+            setupFilters();
+            setupSearch();
+            renderPagination();
+            setupModal();
+        }
+
+        // Render courses
+        function renderCourses() {
+            const filteredCourses = filterCourses();
+            const startIndex = (currentPage - 1) * coursesPerPage;
+            const endIndex = startIndex + coursesPerPage;
+            const coursesToShow = filteredCourses.slice(startIndex, endIndex);
+
+            if (coursesToShow.length === 0) {
+                courseGrid.innerHTML = `
+                    <div class="no-courses" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--medium-gray); margin-bottom: 1rem;"></i>
+                        <h3>No courses found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                    </div>
+                `;
+                return;
+            }
+
+            courseGrid.innerHTML = coursesToShow.map(course => `
+                <div class="course-card" data-category="${course.category}">
+                    <div class="course-image" style="background-image: url('${course.image}');">
+                        <span class="free-badge">FREE</span>
+                        <span class="course-category">${course.category.charAt(0).toUpperCase() + course.category.slice(1)}</span>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3 class="course-title">${course.title}</h3>
+                            <div class="course-platform">
+                                <i class="fas fa-external-link-alt"></i>
+                                <span>${course.platform}</span>
+                            </div>
+                            <div class="course-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>${course.instructor}</span>
+                            </div>
+                        </div>
+                        <p class="course-description">${course.description}</p>
+                        
+                        ${course.progress > 0 ? `
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>${course.progress}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: ${course.progress}%"></div>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="course-meta">
+                            <div class="course-rating">
+                                <i class="fas fa-star"></i>
+                                <span>${course.rating}</span>
+                                <span>(${course.students.toLocaleString()})</span>
+                            </div>
+                            <div>${course.duration}</div>
+                        </div>
+                        
+                        <div class="course-actions">
+                            ${course.progress > 0 ? `
+                                <a href="${course.link}" target="_blank" class="course-btn primary">
+                                    <i class="fas fa-external-link-alt"></i> Continue
+                                </a>
+                            ` : `
+                                <a href="${course.link}" target="_blank" class="course-btn primary">
+                                    <i class="fas fa-external-link-alt"></i> Start Course
+                                </a>
+                            `}
+                            <button class="course-btn secondary" onclick="showCourseDetails(${course.id})">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Animate progress bars
+            setTimeout(() => {
+                document.querySelectorAll('.progress').forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 300);
+                });
+            }, 500);
+        }
+
+        // Filter courses
+        function filterCourses() {
+            let filtered = [...allCourses];
+
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(course => course.category === currentFilter);
+            }
+
+            // Apply search filter
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filtered = filtered.filter(course => 
+                    course.title.toLowerCase().includes(query) ||
+                    course.description.toLowerCase().includes(query) ||
+                    course.instructor.toLowerCase().includes(query) ||
+                    course.platform.toLowerCase().includes(query)
+                );
+            }
+
+            return filtered;
+        }
+
+        // Setup filters
+        function setupFilters() {
+            filterTags.addEventListener('click', (e) => {
+                if (e.target.classList.contains('filter-tag')) {
+                    // Update active filter
+                    document.querySelectorAll('.filter-tag').forEach(tag => {
+                        tag.classList.remove('active');
+                    });
+                    e.target.classList.add('active');
+                    
+                    // Update current filter and reset page
+                    currentFilter = e.target.dataset.filter;
+                    currentPage = 1;
+                    
+                    // Render courses and pagination
+                    renderCourses();
+                    renderPagination();
+                }
+            });
+        }
+
+        // Setup search
+        function setupSearch() {
+            let searchTimeout;
+            courseSearch.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    searchQuery = e.target.value;
+                    currentPage = 1;
+                    renderCourses();
+                    renderPagination();
+                }, 300);
+            });
+        }
+
+        // Setup modal
+        function setupModal() {
+            modalClose.addEventListener('click', () => {
+                courseModal.style.display = 'none';
+            });
+
+            modalCloseBtn.addEventListener('click', () => {
+                courseModal.style.display = 'none';
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === courseModal) {
+                    courseModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Show course details in modal
+        window.showCourseDetails = function(courseId) {
+            const course = allCourses.find(c => c.id === courseId);
+            if (!course) return;
+
+            // Populate modal
+            document.getElementById('modalTitle').textContent = course.title;
+            document.getElementById('modalPlatform').innerHTML = `
+                <i class="fas fa-external-link-alt"></i>
+                <span>${course.platform}</span>
+            `;
+            document.getElementById('modalInstructor').innerHTML = `
+                <i class="fas fa-user"></i>
+                <span>${course.instructor}</span>
+            `;
+            document.getElementById('modalDescription').textContent = course.description;
+            
+            // Populate features
+            const featuresList = document.getElementById('modalFeatures');
+            featuresList.innerHTML = course.features.map(feature => `
+                <li><i class="fas fa-check-circle"></i> ${feature}</li>
+            `).join('');
+
+            // Update progress
+            if (course.progress > 0) {
+                document.getElementById('modalProgress').style.display = 'block';
+                document.getElementById('modalProgressPercent').textContent = `${course.progress}%`;
+                document.getElementById('modalProgressBar').style.width = `${course.progress}%`;
+            } else {
+                document.getElementById('modalProgress').style.display = 'none';
+            }
+
+            // Update enroll link
+            const enrollLink = document.getElementById('modalEnrollLink');
+            enrollLink.href = course.link;
+            enrollLink.innerHTML = course.progress > 0 ? 
+                `<i class="fas fa-external-link-alt"></i> Continue Course` :
+                `<i class="fas fa-external-link-alt"></i> Start Free Course`;
+
+            // Show modal
+            courseModal.style.display = 'flex';
+        };
+
+        // Render pagination
+        function renderPagination() {
+            const filteredCourses = filterCourses();
+            const totalPages = Math.ceil(filteredCourses.length / coursesPerPage);
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            let paginationHTML = '';
+            
+            // Previous button
+            paginationHTML += `
+                <button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" 
+                        onclick="changePage(${currentPage - 1})" 
+                        ${currentPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    paginationHTML += `
+                        <button class="page-btn ${i === currentPage ? 'active' : ''}" 
+                                onclick="changePage(${i})">
+                            ${i}
+                        </button>
+                    `;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    paginationHTML += `<span class="page-dots">...</span>`;
+                }
+            }
+
+            // Next button
+            paginationHTML += `
+                <button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" 
+                        onclick="changePage(${currentPage + 1})" 
+                        ${currentPage === totalPages ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+
+            pagination.innerHTML = paginationHTML;
+        }
+
+        // Change page
+        window.changePage = function(page) {
+            const filteredCourses = filterCourses();
+            const totalPages = Math.ceil(filteredCourses.length / coursesPerPage);
+            
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            renderCourses();
+            renderPagination();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Track course enrollment
+        window.enrollCourse = function(courseId) {
+            const course = allCourses.find(c => c.id === courseId);
+            if (course) {
+                // Open course link in new tab
+                window.open(course.link, '_blank');
+                
+                // Update progress locally
+                if (course.progress === 0) {
+                    course.progress = 10;
+                }
+                
+                renderCourses();
+                showNotification(`Opening "${course.title}" on ${course.platform}`);
+            }
+        };
+
+        // Continue course
+        window.continueCourse = function(courseId) {
+            const course = allCourses.find(c => c.id === courseId);
+            if (course) {
+                window.open(course.link, '_blank');
+                showNotification(`Continuing "${course.title}"`);
+            }
+        };
+
+        // Notification system
+        function showNotification(message) {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => notification.remove());
+
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                color: white;
+                padding: 15px 20px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow-xl);
+                z-index: 10000;
+                font-weight: 500;
+                transform: translateY(100px);
+                opacity: 0;
+                transition: transform 0.3s ease, opacity 0.3s ease;
+                max-width: 300px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(0)';
+                notification.style.opacity = '1';
+            }, 10);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(100px)';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize
+        initCourses();
+        console.log('Courses page initialized with free course links');
+    </script>
+</body>
+</html>

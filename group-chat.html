@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Group Chat | AI Literacy Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn.primary {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .btn.primary:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn.secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn.secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .chat-container {
+            display: flex;
+            height: 75vh;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 300px;
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #34495e;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .create-room-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .create-room-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .online-users {
+            padding: 1.5rem;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .online-users h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #ecf0f1;
+        }
+
+        .user-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .user-item:hover {
+            background-color: #34495e;
+        }
+
+        .user-avatar {
+            position: relative;
+        }
+
+        .user-avatar img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-status-indicator {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #2c3e50;
+        }
+
+        .status-online {
+            background-color: #2ecc71;
+        }
+
+        .status-away {
+            background-color: #f39c12;
+        }
+
+        .status-offline {
+            background-color: #95a5a6;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-status {
+            font-size: 0.8rem;
+            color: #bdc3c7;
+        }
+
+        .chat-rooms {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .room-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .room-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .room-item.active {
+            background-color: #3498db;
+        }
+
+        .room-icon {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .room-info {
+            flex: 1;
+        }
+
+        .room-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .room-last-message {
+            font-size: 0.85rem;
+            color: #bdc3c7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+
+        .room-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .room-time {
+            font-size: 0.75rem;
+            color: #95a5a6;
+        }
+
+        .room-unread {
+            background-color: #e74c3c;
+            color: white;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Chat Main Area */
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eef2f7;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .chat-header-info h3 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .room-meta {
+            display: flex;
+            gap: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fa-circle {
+            font-size: 0.7rem;
+        }
+
+        .connection-connected {
+            color: #2ecc71;
+        }
+
+        .connection-disconnected {
+            color: #e74c3c;
+        }
+
+        .connection-connecting {
+            color: #f39c12;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        .messages-container {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            max-width: 70%;
+            margin-bottom: 10px;
+        }
+
+        .message.incoming {
+            align-self: flex-start;
+        }
+
+        .message.outgoing {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            flex-shrink: 0;
+            margin: 0 10px;
+        }
+
+        .message-avatar img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .message-content {
+            padding: 15px;
+            border-radius: 18px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .message.incoming .message-content {
+            background-color: white;
+            border-top-left-radius: 4px;
+        }
+
+        .message.outgoing .message-content {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-top-right-radius: 4px;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #3498db;
+        }
+
+        .message.outgoing .message-sender {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            text-align: right;
+            margin-top: 8px;
+            opacity: 0.7;
+        }
+
+        .message-input-container {
+            padding: 1.5rem;
+            border-top: 1px solid #eef2f7;
+            background-color: white;
+        }
+
+        .input-wrapper {
+            display: flex;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            padding: 10px 20px;
+            background-color: white;
+            align-items: center;
+        }
+
+        .message-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            resize: none;
+            font-size: 1rem;
+            padding: 8px 0;
+            max-height: 120px;
+            line-height: 1.5;
+            font-family: inherit;
+        }
+
+        .input-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background-color: transparent;
+            color: #7f8c8d;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .input-action-btn:hover {
+            background-color: #f5f7fa;
+            color: #3498db;
+        }
+
+        .send-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(106, 17, 203, 0.3);
+        }
+
+        .typing-indicator {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            display: none;
+        }
+
+        /* Auth Required */
+        .auth-required {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-color: #f8fafc;
+        }
+
+        .auth-message {
+            text-align: center;
+            max-width: 400px;
+            padding: 3rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .auth-message i {
+            font-size: 4rem;
+            color: #6a11cb;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-message h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .auth-message p {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .cta-button.primary {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+
+        .cta-button.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.3);
+        }
+
+        /* Auth Modal */
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .auth-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .auth-content h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .auth-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .auth-btn.google {
+            background-color: white;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+
+        .auth-btn.google:hover {
+            background-color: #f5f5f5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-btn.primary {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+
+        .auth-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.3);
+        }
+
+        .auth-divider {
+            text-align: center;
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .auth-divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #eee;
+            z-index: 1;
+        }
+
+        .auth-divider span {
+            background-color: white;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+            color: #7f8c8d;
+        }
+
+        #emailAuthForm {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #emailAuthForm input {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        #emailAuthForm input:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #7f8c8d;
+        }
+
+        .auth-footer a {
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Create Room Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+
+        .modal-content input,
+        .modal-content textarea,
+        .modal-content select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .modal-content textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-content input:focus,
+        .modal-content textarea:focus,
+        .modal-content select:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo i {
+            font-size: 1.5rem;
+            color: #6a11cb;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .chat-container {
+                flex-direction: column;
+                height: 85vh;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 40%;
+            }
+            
+            .chat-main {
+                height: 60%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .sidebar {
+                height: 35%;
+            }
+            
+            .chat-main {
+                height: 65%;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+            
+            .auth-content,
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .sidebar-header h3 {
+                font-size: 1.1rem;
+            }
+            
+            .chat-header-info h3 {
+                font-size: 1.3rem;
+            }
+            
+            .message-content {
+                padding: 12px;
+            }
+            
+            .input-wrapper {
+                padding: 8px 15px;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        /* Dark scrollbar for sidebar */
+        .sidebar ::-webkit-scrollbar-track {
+            background: #34495e;
+        }
+
+        .sidebar ::-webkit-scrollbar-thumb {
+            background: #5d6d7e;
+        }
+
+        .sidebar ::-webkit-scrollbar-thumb:hover {
+            background: #7b8a9c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>AI Literacy <span>Hub</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-comments"></i> Chat</a></li>
+                        <li><a href="#"><i class="fas fa-graduation-cap"></i> Learn</a></li>
+                        <li><a href="#"><i class="fas fa-users"></i> Community</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn secondary" id="signUpBtn">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                    <button class="btn primary" id="headerSignInBtn">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <h2>Sign In to Join Chat</h2>
+            <div class="auth-options">
+                <button class="auth-btn google" id="googleSignIn">
+                    <i class="fab fa-google"></i> Sign in with Google
+                </button>
+                <div class="auth-divider">
+                    <span>or</span>
+                </div>
+                <form id="emailAuthForm">
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit" class="auth-btn primary">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                <p class="auth-footer">
+                    Don't have an account? <a href="#" id="showSignUp">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="chat-container">
+                <!-- Sidebar with real-time user status -->
+                <div class="sidebar">
+                    <div class="sidebar-header">
+                        <h3>Chat Rooms</h3>
+                        <button class="create-room-btn" id="createRoomBtn">
+                            <i class="fas fa-plus"></i> New Room
+                        </button>
+                    </div>
+                    
+                    <!-- Real-time online users -->
+                    <div class="online-users">
+                        <h4>Online Now (<span id="onlineCount">0</span>)</h4>
+                        <div class="user-list" id="onlineUsersList">
+                            <!-- Dynamic content will be added by JavaScript -->
+                            <div class="user-item">
+                                <div class="user-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=3498db&color=fff" alt="Alex Johnson">
+                                    <span class="user-status-indicator status-online"></span>
+                                </div>
+                                <div class="user-info">
+                                    <div class="user-name">Alex Johnson</div>
+                                    <div class="user-status">online</div>
+                                </div>
+                            </div>
+                            <div class="user-item">
+                                <div class="user-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Sam+Smith&background=2ecc71&color=fff" alt="Sam Smith">
+                                    <span class="user-status-indicator status-online"></span>
+                                </div>
+                                <div class="user-info">
+                                    <div class="user-name">Sam Smith</div>
+                                    <div class="user-status">online</div>
+                                </div>
+                            </div>
+                            <div class="user-item">
+                                <div class="user-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Taylor+Wong&background=9b59b6&color=fff" alt="Taylor Wong">
+                                    <span class="user-status-indicator status-away"></span>
+                                </div>
+                                <div class="user-info">
+                                    <div class="user-name">Taylor Wong</div>
+                                    <div class="user-status">away</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Rooms List -->
+                    <div class="chat-rooms" id="chatRoomsList">
+                        <!-- Dynamic content will be added by JavaScript -->
+                        <div class="room-item active">
+                            <div class="room-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-name">General Discussion</div>
+                                <div class="room-last-message">Welcome to the AI Literacy Hub!</div>
+                            </div>
+                            <div class="room-meta">
+                                <div class="room-time">2m ago</div>
+                                <div class="room-unread">3</div>
+                            </div>
+                        </div>
+                        <div class="room-item">
+                            <div class="room-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-name">AI Developers</div>
+                                <div class="room-last-message">How to implement machine learning models...</div>
+                            </div>
+                            <div class="room-meta">
+                                <div class="room-time">1h ago</div>
+                            </div>
+                        </div>
+                        <div class="room-item">
+                            <div class="room-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-name">Beginners Corner</div>
+                                <div class="room-last-message">Can someone explain neural networks?</div>
+                            </div>
+                            <div class="room-meta">
+                                <div class="room-time">5h ago</div>
+                                <div class="room-unread">1</div>
+                            </div>
+                        </div>
+                        <div class="room-item">
+                            <div class="room-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-name">News & Updates</div>
+                                <div class="room-last-message">Latest AI breakthroughs this week</div>
+                            </div>
+                            <div class="room-meta">
+                                <div class="room-time">1d ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Main Area -->
+                <div class="chat-main">
+                    <!-- Chat Header with real-time info -->
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <h3 id="currentRoomName">General Discussion</h3>
+                            <div class="room-meta">
+                                <span class="member-count">
+                                    <i class="fas fa-users"></i> 
+                                    <span id="roomMemberCount">12</span> members
+                                </span>
+                                <span class="connection-status">
+                                    <i class="fas fa-circle connection-connected" id="connectionStatus"></i>
+                                    <span id="connectionStatusText">Connected</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Container -->
+                    <div class="messages-container" id="messagesContainer">
+                        <!-- Sample messages -->
+                        <div class="message incoming">
+                            <div class="message-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=3498db&color=fff" alt="Alex Johnson">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-sender">Alex Johnson</div>
+                                <div class="message-text">Welcome to the AI Literacy Hub group chat! This is a space to discuss all things AI.</div>
+                                <div class="message-time">10:24 AM</div>
+                            </div>
+                        </div>
+                        <div class="message incoming">
+                            <div class="message-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Sam+Smith&background=2ecc71&color=fff" alt="Sam Smith">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-sender">Sam Smith</div>
+                                <div class="message-text">Does anyone have recommendations for beginner-friendly AI courses?</div>
+                                <div class="message-time">10:26 AM</div>
+                            </div>
+                        </div>
+                        <div class="message outgoing">
+                            <div class="message-content">
+                                <div class="message-sender">You</div>
+                                <div class="message-text">I recommend checking out Andrew Ng's Machine Learning course on Coursera. It's excellent for beginners!</div>
+                                <div class="message-time">10:28 AM</div>
+                            </div>
+                        </div>
+                        <div class="message incoming">
+                            <div class="message-avatar">
+                                <img src="https://ui-avatars.com/api/?name=Taylor+Wong&background=9b59b6&color=fff" alt="Taylor Wong">
+                            </div>
+                            <div class="message-content">
+                                <div class="message-sender">Taylor Wong</div>
+                                <div class="message-text">Thanks for the suggestion! I'll check it out. Also, there's a great YouTube channel called "3Blue1Brown" that explains neural networks visually.</div>
+                                <div class="message-time">10:30 AM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Input (only shows when authenticated) -->
+                    <div class="message-input-container" id="messageInputContainer">
+                        <div class="input-wrapper">
+                            <textarea 
+                                class="message-input" 
+                                id="messageInput" 
+                                placeholder="Type your message..."
+                                rows="1"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button class="input-action-btn" title="Attach file" id="attachFileBtn">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <button class="input-action-btn" title="Emoji" id="emojiBtn">
+                                    <i class="far fa-smile"></i>
+                                </button>
+                                <button class="send-btn" id="sendMessageBtn" title="Send message">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <span id="typingUsers">Sam Smith</span> is typing...
+                        </div>
+                    </div>
+
+                    <!-- Not Authenticated Message -->
+                    <div class="auth-required" id="authRequired" style="display: none;">
+                        <div class="auth-message">
+                            <i class="fas fa-lock"></i>
+                            <h3>Authentication Required</h3>
+                            <p>Please sign in to join the chat and send messages.</p>
+                            <button class="cta-button primary" id="signInBtn">
+                                <i class="fas fa-sign-in-alt"></i> Sign In
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Room Modal -->
+    <div class="modal" id="createRoomModal">
+        <div class="modal-content">
+            <h3>Create New Chat Room</h3>
+            <form id="createRoomForm">
+                <input type="text" placeholder="Room Name" required>
+                <textarea placeholder="Description (optional)" rows="3"></textarea>
+                <select>
+                    <option value="public">Public Room</option>
+                    <option value="private">Private Room</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="button" class="btn secondary" id="cancelCreateRoom">Cancel</button>
+                    <button type="submit" class="btn primary">Create Room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Literacy Hub</h3>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Privacy</a>
+                    <a href="#"><i class="fas fa-file-alt"></i> Terms</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 AI Literacy Hub. All rights reserved. Empowering everyone with AI knowledge.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    
+    <!-- Main Chat Script -->
+    <script>
+        class GroupChat {
+            constructor() {
+                this.currentRoom = null;
+                this.rooms = [];
+                this.onlineUsers = [];
+                this.typingUsers = new Set();
+                this.userTypingTimeout = null;
+                
+                this.init();
+            }
+            
+            async init() {
+                // Check auth state
+                this.checkAuth();
+                
+                // Load rooms
+                await this.loadRooms();
+                
+                // Set up UI event listeners
+                this.setupEventListeners();
+                
+                // Initialize sample data
+                this.initializeSampleData();
+            }
+            
+            checkAuth() {
+                // For demo purposes, we'll assume user is authenticated
+                // In a real app, this would check Firebase auth state
+                this.showChatInterface();
+            }
+            
+            async loadRooms() {
+                // In a real app, this would load rooms from Firebase
+                // For demo, we'll use the static rooms in the HTML
+                this.renderRooms();
+            }
+            
+            async joinRoom(roomId) {
+                // Update current room UI
+                this.currentRoom = this.rooms.find(r => r.id === roomId) || { id: roomId, name: "General Discussion" };
+                this.updateRoomUI();
+                
+                // Highlight active room in sidebar
+                document.querySelectorAll('.room-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                const clickedRoom = event.currentTarget;
+                clickedRoom.classList.add('active');
+                
+                // Update room name in header
+                document.getElementById('currentRoomName').textContent = clickedRoom.querySelector('.room-name').textContent;
+                
+                // Show success message
+                this.showNotification(`Joined ${this.currentRoom.name}`);
+            }
+            
+            showNotification(message, type = 'info') {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                `;
+                
+                // Add styles for notification
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#2ecc71' : '#3498db'};
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 9999;
+                    animation: slideIn 0.3s ease;
+                `;
+                
+                // Add keyframe animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 3000);
+            }
+            
+            async sendMessage(text) {
+                if (!text.trim()) return;
+                
+                const messageData = {
+                    text: text.trim(),
+                    senderName: "You",
+                    timestamp: new Date()
+                };
+                
+                // Create message element
+                const messagesContainer = document.getElementById('messagesContainer');
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message outgoing';
+                messageElement.innerHTML = `
+                    <div class="message-content">
+                        <div class="message-sender">You</div>
+                        <div class="message-text">${this.escapeHtml(messageData.text)}</div>
+                        <div class="message-time">${this.formatTime(messageData.timestamp)}</div>
+                    </div>
+                `;
+                
+                messagesContainer.appendChild(messageElement);
+                
+                // Clear input
+                document.getElementById('messageInput').value = '';
+                
+                // Scroll to bottom
+                this.scrollToBottom();
+                
+                // Simulate a response after 1-2 seconds
+                setTimeout(() => {
+                    this.simulateResponse(messageData.text);
+                }, 1000 + Math.random() * 1000);
+            }
+            
+            simulateResponse(userMessage) {
+                const responses = [
+                    "That's an interesting point! I've been learning about that too.",
+                    "Thanks for sharing! What resources have you found helpful?",
+                    "I agree with that. It reminds me of a recent article I read.",
+                    "That's a great question. Let me think about it...",
+                    "Has anyone else had experience with this?"
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                const senders = ['Alex Johnson', 'Sam Smith', 'Taylor Wong'];
+                const randomSender = senders[Math.floor(Math.random() * senders.length)];
+                const senderAvatar = {
+                    'Alex Johnson': 'https://ui-avatars.com/api/?name=Alex+Johnson&background=3498db&color=fff',
+                    'Sam Smith': 'https://ui-avatars.com/api/?name=Sam+Smith&background=2ecc71&color=fff',
+                    'Taylor Wong': 'https://ui-avatars.com/api/?name=Taylor+Wong&background=9b59b6&color=fff'
+                };
+                
+                const messagesContainer = document.getElementById('messagesContainer');
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message incoming';
+                messageElement.innerHTML = `
+                    <div class="message-avatar">
+                        <img src="${senderAvatar[randomSender]}" alt="${randomSender}">
+                    </div>
+                    <div class="message-content">
+                        <div class="message-sender">${randomSender}</div>
+                        <div class="message-text">${randomResponse}</div>
+                        <div class="message-time">${this.formatTime(new Date())}</div>
+                    </div>
+                `;
+                
+                messagesContainer.appendChild(messageElement);
+                this.scrollToBottom();
+            }
+            
+            updateRoomUI() {
+                if (!this.currentRoom) return;
+                
+                // Update connection status
+                this.updateConnectionStatus('connected');
+            }
+            
+            updateConnectionStatus(status) {
+                const statusElement = document.getElementById('connectionStatus');
+                const statusText = document.getElementById('connectionStatusText');
+                
+                statusElement.className = `fas fa-circle connection-${status}`;
+                statusText.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+            }
+            
+            // UI Rendering Methods
+            renderRooms() {
+                // Rooms are already rendered in HTML, just attach event listeners
+                const roomItems = document.querySelectorAll('.room-item');
+                roomItems.forEach(item => {
+                    // Remove existing onclick to avoid duplicates
+                    item.removeAttribute('onclick');
+                    item.addEventListener('click', () => {
+                        const roomName = item.querySelector('.room-name').textContent;
+                        this.joinRoom(roomName.toLowerCase().replace(/\s+/g, '-'));
+                    });
+                });
+            }
+            
+            showChatInterface() {
+                document.getElementById('authRequired').style.display = 'none';
+                document.getElementById('messageInputContainer').style.display = 'block';
+                document.getElementById('authModal').style.display = 'none';
+            }
+            
+            showAuthRequired() {
+                document.getElementById('authRequired').style.display = 'flex';
+                document.getElementById('messageInputContainer').style.display = 'none';
+            }
+            
+            showAuthModal() {
+                document.getElementById('authModal').style.display = 'flex';
+            }
+            
+            setupEventListeners() {
+                // Sign in buttons
+                document.getElementById('signInBtn').addEventListener('click', () => {
+                    this.showAuthModal();
+                });
+                
+                document.getElementById('headerSignInBtn').addEventListener('click', () => {
+                    this.showAuthModal();
+                });
+                
+                // Google sign in
+                document.getElementById('googleSignIn').addEventListener('click', async () => {
+                    // In a real app, this would trigger Firebase Google auth
+                    this.showNotification('Google sign in would be implemented with Firebase', 'info');
+                });
+                
+                // Email auth form
+                document.getElementById('emailAuthForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Simulate successful sign in
+                    this.showNotification('Signed in successfully!', 'success');
+                    this.showChatInterface();
+                    document.getElementById('authModal').style.display = 'none';
+                });
+                
+                // Show sign up
+                document.getElementById('showSignUp').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showNotification('Sign up form would be implemented', 'info');
+                });
+                
+                // Message input
+                const messageInput = document.getElementById('messageInput');
+                const sendMessageBtn = document.getElementById('sendMessageBtn');
+                
+                messageInput.addEventListener('input', () => {
+                    // Auto-resize textarea
+                    messageInput.style.height = 'auto';
+                    messageInput.style.height = (messageInput.scrollHeight) + 'px';
+                    
+                    if (this.currentRoom) {
+                        // Clear previous timeout
+                        clearTimeout(this.userTypingTimeout);
+                        
+                        // Show typing indicator
+                        const typingIndicator = document.getElementById('typingIndicator');
+                        const typingUsers = document.getElementById('typingUsers');
+                        typingUsers.textContent = 'Alex Johnson';
+                        typingIndicator.style.display = 'block';
+                        
+                        // Set timeout to hide typing indicator
+                        this.userTypingTimeout = setTimeout(() => {
+                            typingIndicator.style.display = 'none';
+                        }, 2000);
+                    }
+                });
+                
+                messageInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.sendMessage(messageInput.value);
+                    }
+                });
+                
+                sendMessageBtn.addEventListener('click', () => {
+                    this.sendMessage(messageInput.value);
+                });
+                
+                // Create room
+                document.getElementById('createRoomBtn').addEventListener('click', () => {
+                    document.getElementById('createRoomModal').style.display = 'flex';
+                });
+                
+                // Create room form
+                document.getElementById('createRoomForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(e.target);
+                    const roomName = formData.get('name') || 'New Room';
+                    
+                    this.showNotification(`Room "${roomName}" created successfully!`, 'success');
+                    document.getElementById('createRoomModal').style.display = 'none';
+                    e.target.reset();
+                });
+                
+                // Cancel create room
+                document.getElementById('cancelCreateRoom').addEventListener('click', () => {
+                    document.getElementById('createRoomModal').style.display = 'none';
+                });
+                
+                // Attach file button
+                document.getElementById('attachFileBtn').addEventListener('click', () => {
+                    this.showNotification('File attachment would be implemented with Firebase Storage', 'info');
+                });
+                
+                // Emoji button
+                document.getElementById('emojiBtn').addEventListener('click', () => {
+                    this.showNotification('Emoji picker would be implemented here', 'info');
+                });
+                
+                // Close modals when clicking outside
+                window.addEventListener('click', (e) => {
+                    if (e.target.id === 'authModal') {
+                        document.getElementById('authModal').style.display = 'none';
+                    }
+                    if (e.target.id === 'createRoomModal') {
+                        document.getElementById('createRoomModal').style.display = 'none';
+                    }
+                });
+            }
+            
+            initializeSampleData() {
+                // Set initial online users count
+                document.getElementById('onlineCount').textContent = '3';
+                
+                // Set initial room member count
+                document.getElementById('roomMemberCount').textContent = '12';
+                
+                // Set current room
+                this.currentRoom = { id: 'general-discussion', name: 'General Discussion' };
+                this.updateRoomUI();
+            }
+            
+            // Utility Methods
+            formatTime(timestamp) {
+                if (!timestamp) return '';
+                
+                const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+                const now = new Date();
+                
+                // Format as HH:MM AM/PM
+                let hours = date.getHours();
+                const minutes = date.getMinutes().toString().padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; // Convert 0 to 12
+                
+                return `${hours}:${minutes} ${ampm}`;
+            }
+            
+            scrollToBottom() {
+                const messagesContainer = document.getElementById('messagesContainer');
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+            
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+        
+        // Initialize Group Chat when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            const groupChat = new GroupChat();
+            window.groupChat = groupChat;
+        });
+    </script>
+</body>
+</html>
